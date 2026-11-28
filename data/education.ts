@@ -40,9 +40,9 @@ let n=7;$('[data-streak]').onclick=()=>{n=n>=12?7:n+1;$('[data-sn]').textContent
     swap: 'عدد الدروس من <code>total</code>. اربط زر الإتمام بحفظ التقدّم على الخادم.',
     html: String.raw`<header class="border-b border-ln">
   <div class="flex items-center justify-between gap-4 px-6 py-3">
-    <div class="flex min-w-0 items-center gap-3"><button class="text-mu">→ الكورسات</button><span class="text-mu">/</span><b class="truncate font-medium">أساسيات التصميم</b></div>
+    <div class="flex min-w-0 items-center gap-3"><button class="whitespace-nowrap text-mu">→ الكورسات</button><span class="text-mu">/</span><b class="truncate font-medium max-sm:hidden">أساسيات التصميم</b></div>
     <div class="hidden sm:flex items-center gap-3 text-xs text-mu"><span data-pct>٣٠٪</span><div class="h-1.5 w-32 overflow-hidden rounded-full bg-sk"><div data-bar class="h-full rounded-full bg-ac transition-all"></div></div></div>
-    <div class="flex items-center gap-2 text-sm"><button data-done class="rounded-btn border border-ln px-4 py-1.5 data-[on]:border-ac data-[on]:text-ac">إتمام الدرس</button><button data-next class="rounded-btn bg-bt px-4 py-1.5 text-btt">الدرس التالي ←</button></div>
+    <div class="flex items-center gap-2 text-sm"><button data-done class="whitespace-nowrap rounded-btn border border-ln px-3 py-1.5 sm:px-4 data-[on]:border-ac data-[on]:text-ac">إتمام الدرس</button><button data-next class="whitespace-nowrap rounded-btn bg-bt px-3 py-1.5 sm:px-4 text-btt">الدرس التالي ←</button></div>
   </div>
   <div class="h-0.5 bg-sk"><div data-bar2 class="h-full bg-ac transition-all"></div></div>
 </header>
@@ -178,7 +178,7 @@ $$('[data-l]').forEach(b=>b.onclick=()=>{lv=b.dataset.l;draw()});$('[data-free]'
   <div class="mt-5 flex items-center justify-between text-sm"><span class="text-mu">الهدف اليومي: <b data-g class="font-medium text-tx"></b></span><div class="flex gap-2"><button data-gm class="size-8 rounded-full border border-ln">−</button><button data-gp class="size-8 rounded-full border border-ln">+</button></div></div>
 </div>`,
     js: String.raw`const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);
-const days=['س','ح','ن','ث','ر','خ','ج'],mins=[25,40,15,50,0,35,20];let goal=30;const today=new Date().getDay();const idx=(today+1)%7;
+const days=['س','ح','ن','ث','ر','خ','ج'],mins=[25,40,15,50,0,35,20];let goal=15;const idx=6;
 const draw=()=>{const mx=Math.max(60,...mins);$('[data-tot]').textContent=ar(mins.reduce((a,b)=>a+b,0));$('[data-g]').textContent=ar(goal)+' د';
 let st=0;for(let k=idx;k>=0&&mins[k]>=goal;k--)st++;$('[data-streak]').textContent=ar(st||0);
 $('[data-bars]').innerHTML=mins.map((m,k)=>'<div class="flex flex-1 flex-col items-center gap-2"><span class="text-[10px] text-mu">'+ar(m)+'</span><div class="w-full rounded-t-lg '+(m>=goal?'bg-ac':'bg-sk')+' transition-all" style="height:'+Math.max(4,m/mx*100)+'px"></div><span class="text-xs '+(k===idx?'font-medium text-tx':'text-mu')+'">'+days[k]+'</span></div>').join('')};
