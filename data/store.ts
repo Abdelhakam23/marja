@@ -21,7 +21,7 @@ export const store: Component[] = [
     </ul>
     <div class="flex items-center gap-2">
       <button class="p-2 text-mu hover:text-tx"><svg class="size-5 fill-none stroke-current stroke-[1.5]" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg></button>
-      <button class="relative p-2 text-mu hover:text-tx"><svg class="size-5 fill-none stroke-current stroke-[1.5]" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10l2-8H6.5"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span class="absolute top-0 end-0 grid place-items-center size-4 rounded-full bg-ac text-[10px] text-btt">٣</span></button>
+      <button class="relative p-2 text-mu hover:text-tx"><svg class="size-5 fill-none stroke-current stroke-[1.5]" viewBox="0 0 24 24"><path d="M3 4h2l2.4 11h10l2-8H6.5"/><circle cx="9" cy="19.5" r="1.3"/><circle cx="17" cy="19.5" r="1.3"/></svg><span class="absolute -top-1.5 -end-2 grid place-items-center size-4 rounded-full bg-ac text-[10px] text-btt">٣</span></button>
       <button data-burger class="sm:hidden p-2"><svg class="size-5 fill-none stroke-current stroke-[1.5]" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
     </div>
   </nav>
@@ -264,15 +264,15 @@ draw();`,
     html: String.raw`<div class="mx-auto max-w-2xl rounded-card border border-ln p-6 sm:p-8">
   <div class="flex flex-wrap items-center justify-between gap-6">
     <div><p class="text-xs text-ac">عرض الجمعة</p><h3 class="mt-1 text-2xl font-light">خصم ٣٠٪ على السماعات</h3></div>
-    <div class="flex gap-2 text-center" dir="ltr"><div class="w-14 rounded-xl bg-sk py-2"><b data-h class="block text-xl font-light">٠٠</b><span class="text-[10px] text-mu">HRS</span></div><div class="w-14 rounded-xl bg-sk py-2"><b data-m class="block text-xl font-light">٠٠</b><span class="text-[10px] text-mu">MIN</span></div><div class="w-14 rounded-xl bg-sk py-2"><b data-s class="block text-xl font-light">٠٠</b><span class="text-[10px] text-mu">SEC</span></div></div>
+    <div class="flex gap-2 text-center" dir="ltr"><div class="w-14 rounded-xl bg-sk py-2"><b data-h class="block text-xl font-light">٠٠</b><span class="text-[10px] text-mu">ساعة</span></div><div class="w-14 rounded-xl bg-sk py-2"><b data-m class="block text-xl font-light">٠٠</b><span class="text-[10px] text-mu">دقيقة</span></div><div class="w-14 rounded-xl bg-sk py-2"><b data-s class="block text-xl font-light">٠٠</b><span class="text-[10px] text-mu">ثانية</span></div></div>
   </div>
   <div class="mt-6"><div class="flex justify-between text-xs text-mu"><span>اتباع <b data-sold class="font-medium text-tx"></b></span><span data-left></span></div><div class="mt-2 h-1.5 overflow-hidden rounded-full bg-sk"><div data-bar class="h-full rounded-full bg-ac"></div></div></div>
   <button data-go class="mt-6 w-full rounded-btn bg-bt py-2.5 text-sm text-btt">اشتري دلوقتي</button>
 </div>`,
     js: String.raw`const END=Date.now()+3*3600*1000+25*60*1000+40*1000,TOTAL=120;let left=37;
-const ar=n=>String(n).replace(/\d/g,d=>'0123456789'[d]);const p=n=>String(n).padStart(2,'0');
-const tick=()=>{const t=Math.max(0,END-Date.now());$('[data-h]').textContent=p(Math.floor(t/3600000));$('[data-m]').textContent=p(Math.floor(t/60000)%60);$('[data-s]').textContent=p(Math.floor(t/1000)%60);
-$('[data-sold]').textContent=(TOTAL-left)+' من '+TOTAL;$('[data-left]').textContent='متبقي '+left;$('[data-bar]').style.width=(TOTAL-left)/TOTAL*100+'%';
+const ar=n=>String(n).replace(/\d/g,d=>'٠١٢٣٤٥٦٧٨٩'[d]);const p=n=>String(n).padStart(2,'0');
+const tick=()=>{const t=Math.max(0,END-Date.now());$('[data-h]').textContent=ar(p(Math.floor(t/3600000)));$('[data-m]').textContent=ar(p(Math.floor(t/60000)%60));$('[data-s]').textContent=ar(p(Math.floor(t/1000)%60));
+$('[data-sold]').textContent=ar(TOTAL-left)+' من '+ar(TOTAL);$('[data-left]').textContent='متبقي '+ar(left);$('[data-bar]').style.width=(TOTAL-left)/TOTAL*100+'%';
 if(!t){$('[data-go]').textContent='العرض خلص';$('[data-go]').disabled=true}};
 $('[data-go]').onclick=()=>{if(left>0)left--;tick()};
 tick();setInterval(tick,1000);`,
