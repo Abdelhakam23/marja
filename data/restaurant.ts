@@ -14,7 +14,7 @@ export const restaurant: Component[] = [
   <nav class="flex items-center justify-between gap-4 px-6 py-4">
     <a class="font-['Noto_Serif_Arabic'] text-2xl">مَقعد</a>
     <div class="flex rounded-btn border border-ln p-0.5 text-sm"><button data-mode="توصيل" data-on class="rounded-btn px-4 py-1.5 text-mu data-[on]:bg-tx data-[on]:text-bg">توصيل</button><button data-mode="استلام" class="rounded-btn px-4 py-1.5 text-mu data-[on]:bg-tx data-[on]:text-bg">استلام</button><button data-mode="حجز" class="rounded-btn px-4 py-1.5 text-mu data-[on]:bg-tx data-[on]:text-bg">حجز</button></div>
-    <button data-cart class="relative rounded-btn border border-ln px-4 py-2 text-sm">السلة <b data-n class="ms-1 font-medium text-ac">٠</b></button>
+    <button data-cart class="relative whitespace-nowrap rounded-btn border border-ln px-4 py-2 text-sm">السلة <b data-n class="ms-1 font-medium text-ac">٠</b></button>
   </nav>
   <p data-msg class="border-t border-ln px-6 py-2 text-xs text-mu"></p>
 </header>
