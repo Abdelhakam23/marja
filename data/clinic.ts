@@ -70,7 +70,7 @@ let en=false;$('[data-lang]').onclick=e=>{en=!en;e.currentTarget.textContent=en?
 const slots=[['٩:٠٠','٩:٣٠','١٠:٠٠','١١:٣٠','١٢:٠٠','١:٠٠'],['١٠:٠٠','١٠:٣٠','٢:٠٠','٣:٣٠'],['٩:٣٠','١١:٠٠','١٢:٣٠','٤:٠٠','٥:٠٠'],['٩:٠٠','١٠:٣٠','١:٣٠'],['١١:٠٠','١٢:٠٠','٣:٠٠','٤:٣٠']];
 const booked=[['٩:٣٠','١٢:٠٠'],['١٠:٠٠'],['١١:٠٠'],[],['٣:٠٠']];
 let d=-1,t=null;
-$('[data-days]').innerHTML=names.map((n,i)=>'<button data-d="'+i+'" class="rounded-card border border-ln py-3 text-xs data-[on]:border-ac data-[on]:text-ac"><span class="block text-mu">'+n+'</span><b class="mt-1 block text-lg font-light text-tx">'+(1+i)+'</b></button>').join('');
+$('[data-days]').innerHTML=names.map((n,i)=>'<button data-d="'+i+'" class="rounded-card border border-ln py-3 text-xs data-[on]:border-ac data-[on]:text-ac"><span class="block text-mu">'+n+'</span><b class="mt-1 block text-lg font-light text-tx">'+'٠١٢٣٤٥٦٧٨٩'[1+i]+'</b></button>').join('');
 const draw=()=>{$$('[data-d]').forEach(b=>b.toggleAttribute('data-on',+b.dataset.d===d));
 $('[data-times]').innerHTML=d<0?'<p class="col-span-3 text-mu">اختار يوم الأول</p>':slots[d].map(s=>'<button data-t="'+s+'" '+(booked[d].includes(s)?'disabled':'')+' class="rounded-btn border border-ln py-2 data-[on]:border-ac data-[on]:bg-ac data-[on]:text-btt disabled:line-through disabled:opacity-40">'+s+'</button>').join('');
 $$('[data-t]').forEach(b=>{b.toggleAttribute('data-on',b.dataset.t===t);b.onclick=()=>{t=b.dataset.t;draw()}});
