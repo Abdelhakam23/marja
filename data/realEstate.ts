@@ -15,7 +15,7 @@ export const realEstate: Component[] = [
     <a class="text-xl font-medium">مفتاح</a>
     <div class="relative mx-auto min-w-0 flex-1 max-w-xl">
       <div class="flex items-center gap-1 rounded-btn border border-ln bg-sk p-1 ps-2">
-        <div class="flex shrink-0 text-xs"><button data-m="للبيع" data-on class="rounded-btn px-3 py-1.5 text-mu data-[on]:bg-tx data-[on]:text-bg">للبيع</button><button data-m="للإيجار" class="rounded-btn px-3 py-1.5 text-mu data-[on]:bg-tx data-[on]:text-bg">للإيجار</button><button data-m="مشروعات" class="hidden sm:block rounded-btn px-3 py-1.5 text-mu data-[on]:bg-tx data-[on]:text-bg">مشروعات</button></div>
+        <div class="flex shrink-0 text-xs max-sm:hidden"><button data-m="للبيع" data-on class="rounded-btn px-3 py-1.5 text-mu data-[on]:bg-tx data-[on]:text-bg">للبيع</button><button data-m="للإيجار" class="rounded-btn px-3 py-1.5 text-mu data-[on]:bg-tx data-[on]:text-bg">للإيجار</button><button data-m="مشروعات" class="hidden sm:block rounded-btn px-3 py-1.5 text-mu data-[on]:bg-tx data-[on]:text-bg">مشروعات</button></div>
         <input data-q class="min-w-0 flex-1 bg-transparent px-3 text-sm outline-none placeholder:text-mu" placeholder="ابحث عن عقار للبيع بالمنطقة" />
         <button class="rounded-btn bg-bt px-4 py-1.5 text-sm text-btt">بحث</button>
       </div>
